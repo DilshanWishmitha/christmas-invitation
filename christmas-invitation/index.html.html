@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 LB Finance & Ashadi Jewellers — නත්තල් ස්වර්ණාභරණ ප්‍රදර්ශනය</title>
+
+  <!-- Open Graph Meta Tags for WhatsApp & Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="🎄✨ මේ නත්තල් සමයේ ඔබේ රන් සිහිනය සැබෑ කරගන්න! | LB Finance & Ashadi Jewellers" />
+  <meta property="og:description" content="100% සහතික කළ කැරට් 22 රත්‍රන් ආභරණ 40% මූලික ගෙවීමකින්! දෙසැම්බර් 28 සහ 29 — LB Finance Panadura Premier." />
+  <meta property="og:image" content="images/4.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0c090a" />
+
+  <!-- Google Fonts: Noto Sans Sinhala, Cinzel, Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0c090a',
+            velvet: '#161012',
+            gold: {
+              light: '#f3d27a',
+              DEFAULT: '#d4af37',
+              dark: '#9e7b19',
+            },
+            crimson: {
+              light: '#e53935',
+              DEFAULT: '#c62828',
+              dark: '#8e1b1b',
+            }
+          },
+          fontFamily: {
+            sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            playfair: ['"Playfair Display"', 'serif'],
+            montserrat: ['"Montserrat"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Luxury base styling & custom gold effects */
+    body {
+      background-color: #0c090a;
+      color: #f8f5f0;
+      font-family: 'Noto Sans Sinhala', 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #fff2b2 0%, #f3d27a 30%, #d4af37 65%, #b88a1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-border-glow {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 210, 122, 0.15);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(28, 20, 22, 0.88) 0%, rgba(15, 11, 12, 0.94) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .crimson-glow {
+      box-shadow: 0 0 30px rgba(198, 40, 40, 0.3);
+    }
+
+    .gold-shimmer-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #f3d27a 50%, #c59b27 100%);
+      background-size: 200% auto;
+      transition: all 0.35s ease;
+    }
+
+    .gold-shimmer-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Subtle radial ambient glow behind hero */
+    .hero-ambient {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(198, 40, 40, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14) 0%, transparent 60%);
+    }
+
+    /* Snowfall / Sparkle Canvas */
+    #festive-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-gold selection:text-obsidian">
+
+  <!-- Background Christmas Sparkle & Snowfall Canvas -->
+  <canvas id="festive-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 hero-ambient">
+
+    <!-- 1. TOP CO-BRANDING HEADER -->
+    <header class="sticky top-0 z-30 border-b border-gold/20 bg-obsidian/85 backdrop-blur-md">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-center gap-3 sm:gap-5">
+        <!-- LB Finance Logo with sleek red-and-white fallback -->
+        <div class="flex items-center">
+          <img
+            src="images/LB Finance Logo.jpg"
+            alt="LB Finance Logo"
+            class="h-11 sm:h-12 w-auto rounded-lg object-contain shadow-md border border-crimson/40"
+            onerror="this.style.display='none'; document.getElementById('lb-fallback-badge').classList.remove('hidden');"
+          />
+          <div
+            id="lb-fallback-badge"
+            class="hidden flex flex-col items-center justify-center bg-crimson px-3 py-1.5 rounded-lg border border-red-400/40 shadow-md"
+          >
+            <span class="font-montserrat font-extrabold text-white text-base leading-none tracking-wider">LB</span>
+            <span class="font-montserrat font-semibold text-white text-[9px] tracking-[0.2em] mt-0.5">FINANCE</span>
+          </div>
+        </div>
+
+        <!-- Festive Separator -->
+        <span class="font-cinzel text-gold-light text-xl sm:text-2xl font-bold select-none">+</span>
+
+        <!-- Ashadi Jewellers Branding -->
+        <div class="flex flex-col items-start sm:items-center text-left sm:text-center">
+          <span class="font-cinzel font-bold text-sm sm:text-lg tracking-[0.18em] gold-text-gradient leading-tight">
+            ASHADI JEWELLERS
+          </span>
+          <span class="font-montserrat text-[10px] sm:text-xs text-gold-light/80 tracking-[0.22em] uppercase">
+            Since 1988
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <main class="max-w-4xl mx-auto px-4 pt-8 pb-24 sm:pt-12 space-y-10 sm:space-y-14">
+
+      <section class="text-center space-y-6 animate-fade-up">
+        <!-- Festive Badge -->
+        <div class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-crimson/20 border border-gold/40 shadow-lg">
+          <span class="text-xs sm:text-sm font-semibold text-gold-light tracking-wide">
+            🎄✨ නත්තල් ස්වර්ණාභරණ ප්‍රදර්ශනය ✨💎
+          </span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-snug sm:leading-tight gold-text-gradient px-1">
+          මේ නත්තල් සමයේ ඔබේ රන් සිහිනය සැබෑ කරගන්න!
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-xl font-semibold text-white/95 max-w-2xl mx-auto leading-relaxed">
+          <span class="text-crimson-light font-montserrat font-bold">LB FINANCE</span> සහ
+          <span class="text-gold-light font-cinzel font-bold">ASHADI JEWELLERS</span>
+          එක්ව සංවිධානය කරන සුවිශේෂී නත්තල් ස්වර්ණාභරණ ප්‍රදර්ශනය!
+        </p>
+
+        <!-- Intro Text -->
+        <p class="text-sm sm:text-base text-gray-300 max-w-xl mx-auto leading-relaxed">
+          ඔබේ සිතැඟි පරිදි අලංකාර රන් ආභරණ තෝරාගන්න දැන් ඔබටත් අනගි අවස්ථාවක්!
+        </p>
+
+        <!-- Decorative Gold Divider -->
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <span class="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-gold/70"></span>
+          <span class="text-gold text-sm">✦</span>
+          <span class="h-px w-14 sm:w-24 bg-gradient-to-l from-transparent to-gold/70"></span>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="pt-2">
+          <p class="font-montserrat text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-light/80 mb-3">
+            Exhibition Begins In · Dec 28, 2026 · 9:00 AM
+          </p>
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+            <div class="glass-card gold-border-glow rounded-2xl py-3 px-2">
+              <div id="cd-days" class="font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</div>
+              <div class="font-montserrat text-[10px] sm:text-xs uppercase tracking-wider text-gray-300 mt-1">Days</div>
+            </div>
+            <div class="glass-card gold-border-glow rounded-2xl py-3 px-2">
+              <div id="cd-hours" class="font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</div>
+              <div class="font-montserrat text-[10px] sm:text-xs uppercase tracking-wider text-gray-300 mt-1">Hours</div>
+            </div>
+            <div class="glass-card gold-border-glow rounded-2xl py-3 px-2">
+              <div id="cd-minutes" class="font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</div>
+              <div class="font-montserrat text-[10px] sm:text-xs uppercase tracking-wider text-gray-300 mt-1">Mins</div>
+            </div>
+            <div class="glass-card gold-border-glow rounded-2xl py-3 px-2">
+              <div id="cd-seconds" class="font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</div>
+              <div class="font-montserrat text-[10px] sm:text-xs uppercase tracking-wider text-gray-300 mt-1">Secs</div>
+            </div>
+          </div>
+          <p id="cd-status" class="hidden mt-3 text-sm font-semibold text-gold-light">
+            ✨ ප්‍රදර්ශනය දැන් ආරම්භ වී ඇත! අදම පැමිණෙන්න! ✨
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. KEY HIGHLIGHTS SECTION -->
+      <section aria-label="Key Highlights" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="glass-card gold-border-glow rounded-2xl p-5 sm:p-6 flex items-start gap-4 transition-transform duration-300 hover:-translate-y-1">
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-2xl">
+            💛
+          </div>
+          <div>
+            <h2 class="font-montserrat text-xs uppercase tracking-widest text-gold-light font-semibold mb-1.5">
+              100% Certified 22K Gold
+            </h2>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed font-medium">
+              100% සහතික කළ කැරට් 22 රත්‍රන් ආභරණ සහතිකයක් සමඟින් මිලදී ගැනීමේ අවස්ථාව.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card gold-border-glow rounded-2xl p-5 sm:p-6 flex items-start gap-4 transition-transform duration-300 hover:-translate-y-1">
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-crimson/20 border border-crimson-light/40 flex items-center justify-center text-2xl">
+            💰
+          </div>
+          <div>
+            <h2 class="font-montserrat text-xs uppercase tracking-widest text-gold-light font-semibold mb-1.5">
+              Flexible Payment Options
+            </h2>
+            <p class="text-sm sm:text-base text-white/95 leading-relaxed font-medium">
+              එකවර සම්පූර්ණ මුදල ගෙවා හෝ LB FINANCE හරහා පහසු ගෙවීමේ ක්‍රමයට ඔබේ සිහින රන් ආභරණ මිලදී ගන්න.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SPECIAL PAYMENT FACILITY HIGHLIGHT BOX -->
+      <section aria-label="Special Payment Facility" class="glass-card gold-border-glow crimson-glow rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <!-- Subtle top crimson accent line -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-crimson via-gold-light to-crimson"></div>
+
+        <div class="text-center mb-6">
+          <span class="inline-block font-montserrat text-[11px] uppercase tracking-[0.22em] text-crimson-light font-bold mb-1">
+            Special Easy Payment Plan
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold gold-text-gradient">
+            විශේෂ ගෙවීමේ පහසුකම මෙන්න!
+          </h2>
+        </div>
+
+        <!-- Visual 40% / 60% Split Progress Bar -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-montserrat font-bold mb-2">
+            <span class="text-gold-light">40% මූලික ගෙවීම (Down Payment)</span>
+            <span class="text-crimson-light">60% LB Finance ණය පහසුකම</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-black/60 border border-gold/30 overflow-hidden flex p-0.5">
+            <div class="w-[40%] h-full rounded-l-full bg-gradient-to-r from-gold-dark via-gold to-gold-light"></div>
+            <div class="w-[60%] h-full rounded-r-full bg-gradient-to-r from-crimson-dark via-crimson to-crimson-light"></div>
+          </div>
+        </div>
+
+        <!-- Two Bold Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-2xl bg-black/45 border border-gold/35 p-5 flex items-center gap-4">
+            <div class="font-cinzel text-4xl sm:text-5xl font-extrabold gold-text-gradient shrink-0">
+              40%
+            </div>
+            <p class="text-sm sm:text-base text-gray-100 leading-relaxed">
+              🔸 ඔබ ගෙවිය යුත්තේ 40%ක මූලික ගෙවීමක් පමණයි.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-black/45 border border-crimson-light/40 p-5 flex items-center gap-4">
+            <div class="font-cinzel text-4xl sm:text-5xl font-extrabold text-crimson-light shrink-0">
+              60%
+            </div>
+            <p class="text-sm sm:text-base text-gray-100 leading-relaxed">
+              🔸 ඉතිරි 60%ක මුදල LB FINANCE හරහා ණය පහසුකමක් ලෙස ලබාගත හැකියි.
+            </p>
+          </div>
+        </div>
+
+        <!-- Encouraging Line -->
+        <p class="text-center text-sm sm:text-base text-gold-light/95 font-medium leading-relaxed max-w-2xl mx-auto">
+          ඔබ කැමති වටිනාකමකින් යුත් රන් ආභරණ තෝරාගෙන ඔබට පහසු ගෙවීමේ ක්‍රමයට මිලදී ගැනීමට දැන්ම සූදානම් වන්න!
+        </p>
+      </section>
+
+      <!-- 5. JEWELLERY SHOWCASE GALLERY -->
+      <section aria-label="Jewellery Collection" class="space-y-6">
+        <div class="text-center space-y-2">
+          <p class="font-montserrat text-xs uppercase tracking-[0.25em] text-gold-light/80">
+            Ashadi Jewellers · Exclusive Collection
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold gold-text-gradient">
+            සුවිශේෂී රන් ආභරණ එකතුව
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-400">
+            ඡායාරූපය මත click කර විශාල කර බලන්න (Tap any piece to view)
+          </p>
+        </div>
+
+        <!-- Interactive Grid (Populated via JS for clean Lightbox & Fallback handling) -->
+        <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5"></div>
+      </section>
+
+      <!-- 6. EVENT DETAILS SECTION (DATE & VENUE) -->
+      <section aria-label="Event Details" class="glass-card gold-border-glow rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="text-center">
+          <p class="font-montserrat text-xs uppercase tracking-[0.25em] text-gold-light/80 mb-1">
+            Save The Date
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold gold-text-gradient">
+            ප්‍රදර්ශන විස්තර
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Date Card -->
+          <div class="rounded-2xl bg-black/45 border border-gold/25 p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-2xl shrink-0">
+              📅
+            </div>
+            <div>
+              <p class="text-xs font-montserrat uppercase tracking-wider text-gold-light">දිනය · Date</p>
+              <p class="text-lg sm:text-xl font-bold text-white mt-1">දෙසැම්බර් 28 සහ 29</p>
+              <p class="text-xs sm:text-sm font-montserrat text-gray-300 mt-0.5">December 28 & 29, 2026</p>
+            </div>
+          </div>
+
+          <!-- Venue Card -->
+          <div class="rounded-2xl bg-black/45 border border-gold/25 p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-crimson/20 border border-crimson-light/40 flex items-center justify-center text-2xl shrink-0">
+              📍
+            </div>
+            <div>
+              <p class="text-xs font-montserrat uppercase tracking-wider text-gold-light">ස්ථානය · Venue</p>
+              <p class="text-base sm:text-lg font-bold text-white mt-1 leading-snug">
+                LB Finance Panadura Premier
+              </p>
+              <p class="text-xs sm:text-sm font-montserrat text-gray-300 mt-0.5">
+                Jayathilaka Mawatha, Panadura 12500
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Google Maps & Add to Calendar -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=LB+Finance+Panadura+Premier+Jayathilaka+Mawatha+Panadura+12500"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto gold-shimmer-btn text-obsidian font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg"
+          >
+            <span>📍 Google Maps හරහා මග පෙන්වීම (Get Directions)</span>
+          </a>
+
+          <button
+            id="add-calendar-btn"
+            type="button"
+            class="w-full sm:w-auto bg-white/5 hover:bg-white/10 border border-gold/45 text-gold-light font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>🗓️ Add to Calendar (.ics)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. FESTIVE CLOSING MESSAGE & CONTACT SECTION -->
+      <section aria-label="Contact Details" class="text-center space-y-6">
+        <div class="glass-card gold-border-glow rounded-3xl p-6 sm:p-9 space-y-5">
+          <p class="text-base sm:text-lg text-white/95 leading-relaxed max-w-2xl mx-auto font-medium">
+            🎁 මේ නත්තලේ ඔබේ ආදරණීයයන්ට වටිනාම තිළිණයක් ලබාදීමටත්, ඔබේ රන් සිහිනය සැබෑ කරගැනීමටත් මෙය කදිම අවස්ථාවක්!
+          </p>
+
+          <div class="py-2 space-y-1">
+            <p class="font-montserrat font-bold text-base sm:text-xl tracking-wide text-white">
+              ❤️ <span class="text-crimson-light">LB FINANCE</span>
+              <span class="text-gold mx-1">+</span>
+              <span class="font-cinzel text-gold-light">ASHADI JEWELLERS</span>
+            </p>
+            <p class="text-sm sm:text-base font-semibold gold-text-gradient">
+              ඔබේ රන් සිහිනයට පහසු මඟක්!
+            </p>
+          </div>
+
+          <div class="h-px w-full max-w-xs mx-auto bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+
+          <!-- Contact Numbers -->
+          <div class="space-y-4">
+            <p class="text-sm sm:text-base font-semibold text-gold-light">
+              වැඩි විස්තර සඳහා:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+              <!-- Contact 1 -->
+              <div class="rounded-2xl bg-black/50 border border-gold/30 p-4 space-y-3">
+                <p class="font-montserrat font-bold text-lg text-white tracking-wider">📞 074 179 3694</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="tel:+94741793694"
+                    class="py-2.5 px-3 rounded-xl bg-crimson hover:bg-crimson-light text-white font-montserrat font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>Call Now</span>
+                  </a>
+                  <a
+                    href="https://wa.me/94741793694"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-montserrat font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Contact 2 -->
+              <div class="rounded-2xl bg-black/50 border border-gold/30 p-4 space-y-3">
+                <p class="font-montserrat font-bold text-lg text-white tracking-wider">📞 076 943 9362</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <a
+                    href="tel:+94769439362"
+                    class="py-2.5 px-3 rounded-xl bg-crimson hover:bg-crimson-light text-white font-montserrat font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>Call Now</span>
+                  </a>
+                  <a
+                    href="https://wa.me/94769439362"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-montserrat font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Copyright -->
+        <footer class="pt-4 text-xs text-gray-500 font-montserrat">
+          © 2026 LB Finance & Ashadi Jewellers · Merry Christmas 🎄
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Share Invitation Button -->
+  <div class="fixed bottom-4 right-4 z-40">
+    <button
+      id="share-btn"
+      type="button"
+      class="gold-shimmer-btn text-obsidian font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 border border-white/30"
+      aria-label="Share Invitation"
+    >
+      <span>✨ Share Invitation</span>
+    </button>
+  </div>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Jewellery Image Preview"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl flex items-center justify-center border border-gold/40"
+      aria-label="Close modal"
+    >
+      &times;
+    </button>
+
+    <button
+      id="lightbox-prev"
+      type="button"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-gold/30 text-gold-light text-2xl flex items-center justify-center border border-gold/40"
+      aria-label="Previous image"
+    >
+      &#8249;
+    </button>
+
+    <div class="max-w-2xl w-full flex flex-col items-center space-y-4">
+      <div id="lightbox-media" class="w-full max-h-[75vh] flex items-center justify-center rounded-2xl overflow-hidden border border-gold/40 bg-velvet shadow-2xl">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="text-center">
+        <h3 id="lightbox-title" class="font-playfair text-lg sm:text-xl text-gold-light font-semibold"></h3>
+        <p id="lightbox-counter" class="font-montserrat text-xs text-gray-400 mt-1"></p>
+      </div>
+    </div>
+
+    <button
+      id="lightbox-next"
+      type="button"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-gold/30 text-gold-light text-2xl flex items-center justify-center border border-gold/40"
+      aria-label="Next image"
+    >
+      &#8250;
+    </button>
+  </div>
+
+  <!-- Toast Notification (No alert() used) -->
+  <div
+    id="toast-box"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-velvet border border-gold/60 text-gold-light text-xs sm:text-sm font-medium shadow-2xl text-center max-w-[90vw]"
+  ></div>
+
+  <script>
+    /* ============================================================
+       1. TOAST HELPER (Replaces alert())
+    ============================================================ */
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = message;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    /* ============================================================
+       2. LIVE COUNTDOWN TIMER (Dec 28, 2026 09:00 AM UTC+05:30)
+    ============================================================ */
+    const targetTimestamp = new Date('2026-12-28T09:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTimestamp - now;
+
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-minutes');
+      const sEl = document.getElementById('cd-seconds');
+      const statusEl = document.getElementById('cd-status');
+
+      if (diff <= 0) {
+        dEl.textContent = '00';
+        hEl.textContent = '00';
+        mEl.textContent = '00';
+        sEl.textContent = '00';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      dEl.textContent = String(days).padStart(2, '0');
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(minutes).padStart(2, '0');
+      sEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ============================================================
+       3. JEWELLERY SHOWCASE GALLERY & LIGHTBOX
+    ============================================================ */
+    const jewelleryItems = [
+      { src: 'images/1.jpeg', title: 'Pink Sapphire Butterfly Pendant', tag: '22K Gold' },
+      { src: 'images/2.jpeg', title: 'Handmade Gold Statement Necklace', tag: '22K Gold' },
+      { src: 'images/3.jpeg', title: '22K Gold Cricket Pendant & Chain', tag: '22K Gold' },
+      { src: 'images/4.jpeg', title: '22K Gold & Diamond Ring', tag: '22K Gold' },
+      { src: 'images/5.jpeg', title: 'Floral 22K Gold Stud Earrings', tag: '22K Gold' },
+      { src: 'images/6.jpeg', title: '22K Gold Curb Chain', tag: '22K Gold' },
+      { src: 'images/7.jpeg', title: 'Intricate 22K Gold Filigree Bangle', tag: '22K Gold' }
+    ];
+
+    const galleryGrid = document.getElementById('gallery-grid');
+    let currentLightboxIndex = 0;
+
+    function createFallbackPlaceholder(item) {
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1f1618] via-[#120d0e] to-[#1a1314]">
+          <div class="w-10 h-10 rounded-full border border-gold/50 flex items-center justify-center text-gold-light mb-2">✦</div>
+          <p class="font-playfair text-xs sm:text-sm text-gold-light font-semibold leading-snug">${item.title}</p>
+          <span class="mt-2 font-montserrat text-[10px] text-gray-400 bg-black/50 px-2 py-0.5 rounded border border-gold/25">${item.src}</span>
+        </div>
+      `;
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      jewelleryItems.forEach((item, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className =
+          'group relative text-left rounded-2xl overflow-hidden glass-card gold-border-glow focus:outline-none focus:ring-2 focus:ring-gold transition-transform duration-300 hover:-translate-y-1' +
+          (index === 6 ? ' col-span-2 sm:col-span-1' : '');
+
+        card.innerHTML = `
+          <div class="aspect-square w-full overflow-hidden bg-black/60 relative" id="img-wrap-${index}">
+            <img
+              src="${item.src}"
+              alt="${item.title}"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/80 border border-gold/40 text-[10px] font-montserrat text-gold-light tracking-wider">
+              ${item.tag}
+            </span>
+          </div>
+          <div class="p-3 sm:p-3.5 bg-gradient-to-t from-obsidian to-velvet/90">
+            <h3 class="font-playfair text-xs sm:text-sm font-semibold text-white group-hover:text-gold-light transition-colors line-clamp-2">
+              ${item.title}
+            </h3>
+          </div>
+        `;
+
+        const imgEl = card.querySelector('img');
+        imgEl.onerror = function () {
+          const wrap = card.querySelector(`#img-wrap-${index}`);
+          wrap.innerHTML = createFallbackPlaceholder(item);
+        };
+
+        card.addEventListener('click', () => openLightbox(index));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    const modal = document.getElementById('lightbox-modal');
+    const modalMedia = document.getElementById('lightbox-media');
+    const modalTitle = document.getElementById('lightbox-title');
+    const modalCounter = document.getElementById('lightbox-counter');
+
+    function updateLightboxContent() {
+      const item = jewelleryItems[currentLightboxIndex];
+      modalTitle.textContent = item.title;
+      modalCounter.textContent = `${currentLightboxIndex + 1} / ${jewelleryItems.length}`;
+      modalMedia.innerHTML = '';
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.title;
+      img.className = 'max-h-[72vh] w-auto max-w-full object-contain';
+      img.onerror = () => {
+        modalMedia.innerHTML = `<div class="w-full h-64 sm:h-80">${createFallbackPlaceholder(item)}</div>`;
+      };
+      modalMedia.appendChild(img);
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex - 1 + jewelleryItems.length) % jewelleryItems.length;
+      updateLightboxContent();
+    });
+    document.getElementById('lightbox-next').addEventListener('click', () => {
+      currentLightboxIndex = (currentLightboxIndex + 1) % jewelleryItems.length;
+      updateLightboxContent();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') {
+        currentLightboxIndex = (currentLightboxIndex - 1 + jewelleryItems.length) % jewelleryItems.length;
+        updateLightboxContent();
+      }
+      if (e.key === 'ArrowRight') {
+        currentLightboxIndex = (currentLightboxIndex + 1) % jewelleryItems.length;
+        updateLightboxContent();
+      }
+    });
+
+    renderGallery();
+
+    /* ============================================================
+       4. ADD TO CALENDAR (.ics DOWNLOAD)
+    ============================================================ */
+    document.getElementById('add-calendar-btn').addEventListener('click', () => {
+      try {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//LB Finance & Ashadi Jewellers//Christmas Exhibition//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20261228T033000Z',
+          'DTEND:20261229T123000Z',
+          'SUMMARY:LB Finance & Ashadi Jewellers - Christmas Jewellery Exhibition',
+          'DESCRIPTION:100% Certified 22K Gold Jewellery Exhibition with 40% down payment and 60% LB Finance loan facility. Contact: 074 1793694 / 076 9439362',
+          'LOCATION:LB Finance Panadura Premier, Jayathilaka Mawatha, Panadura 12500',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'LB-Finance-Ashadi-Christmas-Exhibition.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('🗓️ Calendar invite downloaded!');
+      } catch (err) {
+        showToast('Unable to download calendar file.');
+      }
+    });
+
+    /* ============================================================
+       5. SHARE INVITATION (Web Share API + Clipboard Fallback)
+    ============================================================ */
+    document.getElementById('share-btn').addEventListener('click', async () => {
+      const shareData = {
+        title: '🎄 LB Finance & Ashadi Jewellers — නත්තල් ස්වර්ණාභරණ ප්‍රදර්ශනය',
+        text: 'මේ නත්තල් සමයේ ඔබේ රන් සිහිනය සැබෑ කරගන්න! දෙසැම්බර් 28 සහ 29 — LB Finance Panadura Premier.',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          // User cancelled or share failed; fall through to copy
+        }
+      }
+
+      // Safe clipboard fallback using execCommand('copy')
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = `${shareData.title}\n${shareData.text}\n${shareData.url}`;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('🔗 Invitation link copied! Ready to paste on WhatsApp.');
+      } catch (err) {
+        showToast('Copy the URL from your browser address bar to share.');
+      }
+    });
+
+    /* ============================================================
+       6. SUBTLE CHRISTMAS SPARKLE & SNOWFALL CANVAS
+    ============================================================ */
+    (function initFestiveCanvas() {
+      const canvas = document.getElementById('festive-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(55, Math.floor(window.innerWidth / 22));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const isGold = Math.random() > 0.45;
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.2 + 0.8,
+            vy: Math.random() * 0.55 + 0.2,
+            vx: (Math.random() - 0.5) * 0.35,
+            alpha: Math.random() * 0.55 + 0.2,
+            color: isGold ? '243, 210, 122' : '255, 255, 255'
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.vy;
+          p.x += p.vx;
+
+          if (p.y > height + 5) {
+            p.y = -5;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 5) p.x = -5;
+          if (p.x < -5) p.x = width + 5;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      window.onload = function () {
+        resize();
+        createParticles();
+        animate();
+      };
+    })();
+  </script>
+</body>
+</html>
